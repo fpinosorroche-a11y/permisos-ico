@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permisos ICO (prova)</title>
+<meta name="claude:search" content="Cercador de permisos laborals per a facultatius amb conveni SISCAT. Tries la situació i el parentiu i et diu quants dies et corresponen, comparant l'Estatut dels Treballadors, el conveni i el pacte d'empresa, amb un text de sol·licitud per copiar. Fons fosc color pruna i targetes de resultat grans. Versió de prova.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sòbria i exacta; diu quants dies i d'on surten, sense vendre res.
+   IDEA: la fitxa de permís que es demana a Persones, ja omplerta i amb la norma citada.
+   PICTURE: el resultat gran (nombre de dies) amb la comparativa de les tres fonts al costat, la guanyadora marcada.
+   COLOUR and TYPE: colors corporatius de Metges de Catalunya: vermell #9E0000, gris fosc #333 i blanc; ambre = a confirmar; Inter Tight 300 + Inter.
+   LAYOUT: situacions en xips a dalt; dades a l'esquerra, resultat a la dreta; s'apila al mòbil. */
+:root{color-scheme:light dark;--mc:#9e0000;--bg:light-dark(#ffffff,#1c1a1a);--panel:light-dark(#f7f1f1,#272222);--line:light-dark(#e3d6d6,#463b3b);--ink:light-dark(#2b2b2b,#eeeaea);--soft:light-dark(#555,#bdb5b5);--dusk:light-dark(#777,#9a9090);--ok:light-dark(#9e0000,#ff8b80);--warn:light-dark(#8a5300,#ffc766);--warnbg:light-dark(#fff3dc,#3a2c12);--rose:light-dark(#9e0000,#ff8b80);--field:light-dark(#ffffff,#151313)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{color:var(--mc);font:300 clamp(32px,5vw,50px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 10px;text-wrap:balance}
+h2{font:500 22px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 10px}
+p{margin:0}
+a{color:var(--rose)}
+button,select,input{font:16px Inter,sans-serif}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.brand{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:12px max(5vw,16px);background:#fff;border-bottom:4px solid var(--mc)}.brand img{height:46px;width:auto;display:block}.brand span{color:#333;font-size:14px;text-align:right}.brand b{color:var(--mc)}
+.test{background:var(--warnbg);color:var(--warn);font-size:14px;padding:8px max(5vw,16px);font-weight:600}
+.lead{color:var(--soft);max-width:72ch}
+.rdl{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--soft)}
+.rdl b{color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{min-height:40px;padding:0 14px;background:transparent;color:var(--soft);border:0;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--mc);color:#fff;font-weight:600}
+</style>
+<div class="brand"><img src="data:image/webp;base64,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" alt="Metges de Catalunya" width="128" height="46"><span><b>Secció sindical de Metges de Catalunya</b><br>Institut Català d'Oncologia · ICO Hospitalet</span></div>
+<div class="test"><b>ENTORN DE PROVES · Aquesta app és una prova, no és oficial.</b> Falta confirmar amb Persones si el pacte de permisos de l'ICO de 2015 encara s'aplica sencer. Els resultats poden canviar.</div>
+<section class="band"><div class="wrap">
+<h1>Quins permisos tinc?</h1>
+<p class="lead">Tria què t'ha passat. L'app compara l'Estatut dels Treballadors, el III Conveni SISCAT i el pacte de permisos de l'ICO, i et mostra el que és més favorable, amb la norma citada. És orientativa i no guarda cap dada.</p>
+<div class="rdl"><span><b>RDL 42/2026 convalidat.</b> El Congrés el va convalidar el 22.12.2026: el dol de 10 dies, el dia per acompanyar en l'ajuda per morir i les 20 setmanes per naixement són definitius.</span></div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--mc);border-color:var(--mc);color:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;margin-top:22px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+label{display:grid;gap:5px;font-size:14px;color:var(--soft)}
+label.ck{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px}
+label.ck input{width:20px;height:20px;min-height:0}
+select,input{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);width:100%}
+.hint{font-size:13px;color:var(--dusk)}
+.out{display:grid;gap:16px;align-content:start}
+.big{font:300 clamp(30px,4.6vw,48px)/1.08 "Inter Tight",sans-serif}
+.big b{font-weight:500;color:var(--ok)}
+.src{color:var(--soft);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dusk);font-weight:600;font-size:13px}
+tr.win td{color:var(--ok)}
+tr.win td:first-child::after{content:" · s'aplica";font-size:12px;color:var(--ok)}
+.notes{display:grid;gap:8px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:15px}
+.note.w{border-color:var(--warn);background:var(--warnbg)}.note.w strong{color:var(--warn)}
+.note.r strong{color:var(--rose)}
+.portal{background:var(--field);border-radius:8px;padding:10px 12px;font-size:15px}.portal b{color:var(--ok)}.portal.miss b{color:var(--warn)}
+.how{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--mc);border-radius:12px;padding:14px 16px;display:grid;gap:8px}.how h2{margin:0}
+.req{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dusk)}.stack td:empty{display:none}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Què t'ha passat?</h2>
+<div class="chips" id="chips"></div>
+<div class="grid">
+<form id="f" autocomplete="off" onsubmit="return false">
+  <label id="wPar">Parentiu
+    <select id="par">
+      <option value="parella">Cònjuge o parella estable</option>
+      <option value="c1">Pare, mare, fill o filla</option>
+      <option value="a1">Sogre, sogra, gendre o nora</option>
+      <option value="c2">Germà, germana, avi, àvia, nét o néta</option>
+      <option value="a2">Cunyat, cunyada o avi/àvia de la parella</option>
+      <option value="conv">Persona que hi conviu i necessita cura (sense parentiu)</option>
+    </select>
+  </label>
+  <label id="wKm">Distància entre casa teva i on passa (km)<input type="number" id="km" min="0" step="1" value="20" inputmode="numeric"></label>
+  <label class="ck" id="wFora"><input type="checkbox" id="fora"> Passa fora de Catalunya</label>
+  <label class="ck" id="wDesp"><input type="checkbox" id="desp"> Has de desplaçar-te per atendre-ho</label>
+  <label id="wData">Data del fet<input type="date" id="data"></label>
+  <label class="ck" id="wMono"><input type="checkbox" id="mono"> Família monoparental</label>
+  <p class="hint" id="fHint"></p>
+</form>
+<div class="out" id="out" aria-live="polite">
+  <p class="big" id="big"></p>
+  <p class="src" id="src"></p>
+  <table class="stack" id="cmp"><thead><tr><th>Font</th><th>Què diu</th><th>Article</th></tr></thead><tbody></tbody></table>
+  <div class="notes" id="notes"></div>
+  <div class="how">
+    <h2>Com es demana a l'ICO</h2>
+    <p>A <b>El meu portal</b> (elmeuportal.iconcologia.net) o a l'app <b>Bestalent IA v3</b> (entorn «ICO»): <b>Menú Professional › Gestió absències › Vacances i Permisos › Realitzar una sol·licitud</b>. La sol·licitud arriba al teu responsable, que l'ha de validar. No cal enviar cap correu.</p>
+    <p class="portal" id="portal"></p>
+    <p class="hint">El justificant es puja a Menú Professional › Adjuntar Documents.</p>
+    <p class="hint">Si el permís és per dies sencers, aquells dies no cal fitxar; si és per hores, sí que has de marcar l'entrada i la sortida. Font: Manual d'ajuda del registre de jornada, Servei de Persones (2023).</p>
+  </div>
+  <div>
+    <h2>Text per a les observacions</h2>
+    <p class="hint" style="margin-bottom:8px">Enganxa'l al camp d'observacions del portal si cal explicar el motiu, o fes-lo servir si el teu responsable te'l demana per escrit.</p>
+    <div class="req" id="req"></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn" id="copy">Copiar el text</button><span class="hint" id="copied"></span></div>
+  </div>
+</div>
+</div>
+</div></section>
+
+<style>
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer p+p{margin-top:8px}
+</style>
+<footer class="band"><div class="wrap">
+<p><b>Fonts:</b> Estatut dels Treballadors (art. 37, 48 i 48 bis, amb els RDL 9/2025 i 42/2026); III Conveni SISCAT, DOGC 8876 de 16.3.2023, art. 42–49; Acord actualitzat en matèria de permisos de l'ICO, 19.2.2015.</p>
+<p>Quan dues fonts no coincideixen, l'app mostra la més favorable. Si el teu cas no hi encaixa, o l'ICO t'ho discuteix, escriu a <b>mcicohospitalet@iconcologia.net</b>. Per a excedències, fes servir la calculadora d'excedències.</p>
+<p>Metges de Catalunya · ICO Hospitalet. Entorn de proves, desembre de 2026. RDL 42/2026 convalidat el 22.12.2026.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let RDL=true, cur='dol';
+const PAR={parella:'el teu cònjuge o parella',c1:'un familiar de primer grau',a1:'un familiar polític de primer grau',c2:'un familiar de segon grau',a2:'un familiar polític de segon grau',conv:'una persona que conviu amb tu'};
+const SIT=[
+ ['dol','Defunció d\'un familiar'],['hosp','Hospitalització, malaltia greu o cirurgia'],['urg','Urgències d\'un familiar'],
+ ['acomp','Acompanyar un familiar al metge'],['visita','Visita mèdica pròpia'],['cas','Casament'],['trasllat','Trasllat de domicili'],
+ ['exam','Exàmens'],['naix','Naixement o adopció'],['lact','Lactància'],
+ ['fm','Urgència familiar imprevisible'],['clima','Temporal o catàstrofe'],['morir','Ajuda per morir']
+];
+$('chips').innerHTML=SIT.map(([k,t])=>`<button type="button" data-s="${k}" aria-pressed="${k===cur}">${t}</button>`).join('');
+const show=(ids)=>{for(const w of ['wPar','wKm','wFora','wDesp','wData','wMono'])$(w).style.display=ids.includes(w)?'':'none'};
+const icoKm=k=>k>300?6:k>200?5:k>100?4:3;
+
+function calc(){
+  const p=$('par').value, km=+$('km').value||0, fora=$('fora').checked, desp=$('desp').checked;
+  let r={big:'',src:'',rows:[],win:-1,notes:[],req:''};
+  const N=(t,c='')=>r.notes.push({t,c});
+  switch(cur){
+  case 'dol':{
+    show(['wPar','wKm','wFora','wDesp','wData']);
+    if(p==='conv'){r.big='No hi ha permís de dol';r.src='El dol només cobreix familiars fins al segon grau i la parella.';N('<strong>Alternativa:</strong> pots fer servir assumptes propis o demanar dies a Persones.','w');break}
+    const top=(p==='parella'||p==='c1');
+    const et=RDL?(top?10:(desp?5:3)):(desp?4:2);
+    const ico=icoKm(km), conv=fora?6:3;
+    const etTxt=RDL?(top?'10 dies laborables, a començar dins les 4 setmanes següents':`3 dies laborables${desp?' + 2 per desplaçament = 5':''}`):`2 dies${desp?' + 2 per desplaçament = 4':''}`;
+    r.rows=[['Estatut dels Treballadors',etTxt,RDL?'37.3.b bis (RDL 42/2026)':'37.3.b bis'],
+            ['III Conveni SISCAT',`${conv} dies naturals${fora?' (fora de Catalunya)':''}`,'42.1.b'],
+            ['Pacte ICO 2015',`${ico} dies (${km} km), sense comptar caps de setmana ni festius`,'Punt 4']];
+    const win=et>=ico?0:2; r.win=win;
+    const d=win===0?et:ico;
+    r.big=`<b>${d} dies</b> ${win===0?'laborables':'feiners'}`;
+    r.src=`Per la mort d'${PAR[p]}. S'aplica ${win===0?'l\'Estatut':'el pacte de l\'ICO'}; el conveni (dies naturals) mai és més favorable.`;
+    if(RDL)N('Pots començar el permís en qualsevol moment de les 4 setmanes següents a la defunció. Fraccionar-lo en dies solts només és possible si ho preveu el conveni, i el SISCAT no ho preveu.');
+    else N('El conveni i el pacte fan començar el permís el primer dia laborable següent a la defunció.');
+    r.req=`Sol·licito el permís retribuït per defunció d'${PAR[p]}, de ${d} dies (${r.rows[win][0]}, ${r.rows[win][2]}), a partir del dia ___. Aportaré el justificant en el termini d'una setmana.`;
+    break}
+  case 'hosp':{
+    show(['wPar','wKm','wFora']);
+    r.rows=[['Estatut dels Treballadors','5 dies per cada fet; també per a familiars de la parella i convivents que necessiten cura','37.3.b'],
+            ['III Conveni SISCAT',`Hospitalització o CMA: ${fora?'4 dies naturals':'2 dies laborables'}. Malaltia greu: ${fora?6:3} dies naturals`,'42.1.b i c'],
+            ['Pacte ICO 2015',`Hospitalització: ${km>300?4:2} dies. Malaltia greu: ${icoKm(km)} dies`,'Punts 3 i 5.III']];
+    r.win=0; r.big='<b>5 dies</b> laborables';
+    r.src=`Per a ${PAR[p]}. Mana l'Estatut, que és més favorable que el conveni i el pacte.`;
+    N('Els dies es poden fer seguits o solts mentre duri la situació, i fins a 7 dies naturals després de l\'alta si cal repòs a casa (segons la nota de MC de 2024).');
+    if(p==='a1'||p==='a2')N('El pacte de l\'ICO obliga a fer els dies seguits quan es tracta de sogres, avis polítics o cunyats. L\'Estatut no posa aquesta condició.','w');
+    N('<strong>Discutit als tribunals:</strong> si sempre són 5 dies o només mentre duri la necessitat. L\'ICO pot demanar justificants.','w');
+    r.req=`Sol·licito el permís retribuït de 5 dies (art. 37.3.b de l'Estatut dels Treballadors) per hospitalització / malaltia greu / intervenció amb repòs domiciliari d'${PAR[p]}, a partir del dia ___. Aportaré el justificant.`;
+    break}
+  case 'urg':{
+    show(['wPar']);
+    r.rows=[['III Conveni SISCAT','Estada de més de 24 h d\'un familiar de primer grau: mentre duri, màxim 2 dies','42.1.c'],
+            ['Pacte ICO 2015','Més de 24 h: compta com a hospitalització. Més de 8 h: dret a 8 h de descans abans d\'entrar a treballar','Punt 5.III'],
+            ['Estatut dels Treballadors','No ho regula expressament; podria entrar com a força major (fins a 4 dies l\'any)','37.9']];
+    r.win=0; r.big='<b>Fins a 2 dies</b>';
+    r.src='Mentre el familiar sigui a urgències més de 24 hores.';
+    N('<strong>Argument possible:</strong> si el pacte de l\'ICO considera hospitalització una estada de més de 24 h, es podrien defensar els 5 dies de l\'Estatut. És una interpretació discutible: consulta-ho amb MC.','w');
+    N('Si l\'estada passa de 8 hores, el pacte de l\'ICO et garanteix 8 hores de descans abans de tornar a treballar.');
+    r.req=`Sol·licito el permís per estada a urgències de més de 24 hores d'${PAR[p]} (art. 42.1.c del III Conveni SISCAT), des del dia ___ fins al dia ___. Aportaré el justificant.`;
+    break}
+  case 'acomp':{
+    show([]);
+    r.rows=[['Pacte ICO 2015','Fill menor de 18 anys: el temps indispensable','Punt 5.I'],
+            ['Pacte ICO 2015','Familiar de primer grau a l\'especialista públic: 6 hores l\'any, en trams de 2 hores','Punt 5.II.a'],
+            ['Pacte ICO 2015','Prova d\'un familiar de primer grau amb anestesista: 1 dia','Punt 5.II.b'],
+            ['III Conveni SISCAT','Fill amb discapacitat: reunions o visites als centres on rep suport','42.1.i']];
+    r.win=-1; r.big='<b>Depèn de qui i de què</b>';
+    r.src='Ni l\'Estatut ni el conveni regulen l\'acompanyament general. El que tens surt del pacte de l\'ICO.';
+    N('Les visites al metge de família no donen dret a permís.');
+    N('<strong>A confirmar:</strong> cal saber si el pacte de 2015 encara s\'aplica sencer.','w');
+    r.req='Sol·licito permís per acompanyar ___ (parentiu) a ___ (visita / prova) el dia ___, de ___ a ___ h (Acord de permisos de l\'ICO, punt 5). Aportaré el justificant.';
+    break}
+  case 'visita':{
+    show([]);
+    r.rows=[['III Conveni SISCAT','14 hores l\'any per a especialista o prova del sistema públic, desplaçament inclòs','42.1.d'],
+            ['Pacte ICO 2015','El temps indispensable, sense límit, per a especialista o proves del sistema públic','Punt 6']];
+    r.win=1; r.big='<b>El temps indispensable</b>';
+    r.src='Si el pacte de l\'ICO segueix vigent. Si no, 14 hores l\'any.';
+    N('<strong>A confirmar amb Persones:</strong> el conveni de 2023 posa un límit de 14 h que el pacte de 2015 no tenia.','w');
+    N('Si fas torn de nit, pots sortir 2 hores abans el dia de la visita, o la nit anterior si la prova requereix preparació.');
+    r.req='Sol·licito permís per assistir a una visita d\'especialista / prova del sistema públic el dia ___, de ___ a ___ h. Aportaré el justificant.';
+    break}
+  case 'cas':{
+    show(['wPar','wFora']);
+    if(p==='parella'){r.rows=[['Estatut dels Treballadors','15 dies naturals','37.3.a'],['III Conveni SISCAT','15 dies naturals seguits; es poden fer fins a 12 mesos després i ajuntar amb vacances, avisant 2 mesos abans','42.1.a'],['Pacte ICO 2015','Igual que el conveni','Punt 1']];
+      r.win=1; r.big='<b>15 dies</b> naturals'; r.src='El teu casament o la inscripció de la parella estable.';
+      N('Si la parella es trenca abans de fer el permís, el perds. Si primer registres la parella i després et cases amb la mateixa persona, no hi ha un segon permís.');
+      r.req='Sol·licito el permís retribuït de 15 dies naturals per matrimoni (art. 42.1.a del III Conveni SISCAT), del dia ___ al dia ___. Aportaré el certificat.';}
+    else if(p==='conv'){r.big='No hi ha permís';r.src='Només per a familiars fins al segon grau.';}
+    else{const d=fora?2:1;r.rows=[['Pacte ICO 2015',`${d} dia${d>1?'s':''}; un ha de ser el dia del casament`,'Punt 1']];r.win=0;
+      r.big=`<b>${d} dia${d>1?'s':''}</b>`; r.src='Per al casament d\'un familiar fins al segon grau. Només ho preveu el pacte de l\'ICO.';
+      N('<strong>A confirmar:</strong> cal saber si el pacte de 2015 encara s\'aplica sencer.','w');
+      r.req=`Sol·licito ${d} dia${d>1?'s':''} de permís pel casament d'${PAR[p]} el dia ___ (Acord de permisos de l'ICO, punt 1).`;}
+    break}
+  case 'trasllat':{
+    show(['wKm']);
+    const d=km>25?2:1;
+    r.rows=[['Estatut dels Treballadors','1 dia','37.3.c'],['III Conveni SISCAT','1 dia laborable','42.1.e'],['Pacte ICO 2015','1 dia; 2 si el nou domicili és a més de 25 km','Punt 2']];
+    r.win=d===2?2:1; r.big=`<b>${d} dia${d>1?'s':''}</b> laborable${d>1?'s':''}`;
+    r.src='Indica la distància entre l\'antic i el nou domicili. Tens 2 mesos des de la data del document que ho acrediti.';
+    r.req=`Sol·licito ${d} dia${d>1?'s':''} de permís per trasllat de domicili el dia ___. Aportaré el certificat d'empadronament o el contracte.`;
+    break}
+  case 'exam':{
+    show([]);
+    r.rows=[['III Conveni SISCAT','Fins a 10 dies l\'any per a exàmens d\'un títol acadèmic o professional','42.1.g'],['Pacte ICO 2015','10 dies; només exàmens finals o parcials que alliberen matèria. Inclou màsters, postgraus, EOI i CPNL','Punt 9']];
+    r.win=0; r.big='<b>Fins a 10 dies</b> l\'any'; r.src='El dia sencer, no només l\'estona de l\'examen.';
+    N('Si fas torn de nit, el permís és la nit anterior a l\'examen.');
+    r.req='Sol·licito permís per examen el dia ___ (art. 42.1.g del III Conveni SISCAT). Aportaré el justificant d\'assistència.';
+    break}
+  case 'naix':{
+    show(['wData','wMono']);
+    const dt=$('data').value, nou=RDL&&dt&&dt>='2026-11-26', mono=$('mono').checked;
+    const s=nou?(mono?34:20):(mono?32:19), cura=nou?3:2;
+    r.rows=[['Estatut dels Treballadors',`${s} setmanes per progenitor; les 6 primeres obligatòries i seguides`,nou?'48.4 (RDL 42/2026)':'48.4 (RDL 9/2025)'],
+            ['Estatut dels Treballadors','Permís parental: fins a 8 setmanes no pagades, fins que el fill faci 8 anys','48 bis'],
+            ['III Conveni SISCAT','Es pot fer a temps parcial si hi ha acord, a partir de la 6a setmana','48.5']];
+    r.win=0; r.big=`<b>${s} setmanes</b>`;
+    r.src=`Les paga la Seguretat Social, no l'ICO. ${cura} d'aquestes setmanes es poden guardar fins que el fill faci 8 anys.`;
+    if(nou)N('<strong>A tenir en compte:</strong> la setmana nova del RDL 42/2026 es pot demanar a partir de l\'1 de març de 2027, si el naixement és posterior al 25.11.2026.','w');
+    if(!dt)N('Posa la data de naixement: si és posterior al 25.11.2026 i el decret es convalida, són 20 setmanes.');
+    N('Després tens dret a la lactància: tria «Lactància».');
+    r.req=`Comunico que gaudiré del permís per naixement (art. 48.4 de l'Estatut dels Treballadors) des del dia ___. Distribució de les setmanes no obligatòries: ___.`;
+    break}
+  case 'lact':{
+    show([]);
+    r.rows=[['III Conveni SISCAT','1 hora al dia, divisible en 2, fins als 9 mesos; o reducció d\'1 hora. Es pot acumular en dies seguits després del permís per naixement','48.1'],
+            ['Estatut dels Treballadors','El mateix mínim','37.4'],
+            ['III Conveni SISCAT','Fill prematur o hospitalitzat: 1 hora al dia pagada i fins a 2 hores més de reducció amb descompte','48.2']];
+    r.win=0; r.big='<b>1 hora</b> al dia, sense perdre sou';
+    r.src='Fins que el fill faci 9 mesos. L\'hora augmenta en part múltiple.';
+    N('Si deixes l\'ICO abans dels 9 mesos havent acumulat la lactància, et descompten el que hagis cobrat de més.','w');
+    N('L\'horari el tries tu dins la jornada. Cal avisar amb 15 dies d\'antelació la tornada a l\'horari normal.');
+    r.req='Sol·licito la lactància (art. 48.1 del III Conveni SISCAT) en la modalitat de: pausa d\'1 h / reducció d\'1 h / acumulació en dies, a partir del dia ___. Faig servir l\'imprès «Sol·licitud de reducció de jornada i/o permís parental».';
+    break}
+  case 'fm':{
+    show([]);
+    r.rows=[['Estatut dels Treballadors','Fins a 4 dies l\'any, pagats, comptats en hores, per motius familiars urgents i imprevisibles (malaltia o accident que requereix la teva presència immediata)','37.9']];
+    r.win=0; r.big='<b>Fins a 4 dies</b> l\'any'; r.src='Per a urgències del cònjuge, la parella, familiars fins al 2n grau o convivents.';
+    N('Es pot fer per hores. Cal justificar la urgència.');
+    r.req='Comunico que m\'he absentat el dia ___ de ___ a ___ h per una urgència familiar imprevisible (art. 37.9 de l\'Estatut dels Treballadors). Aportaré el justificant.';
+    break}
+  case 'clima':{
+    show([]);
+    r.rows=[['Estatut dels Treballadors','Fins a 4 dies pagats si no pots arribar a la feina per les limitacions o recomanacions de l\'autoritat, o per un risc greu i imminent','37.3.g (RDL 8/2024)']];
+    r.win=0; r.big='<b>Fins a 4 dies</b>'; r.src='Cal que l\'avís demani no desplaçar-se o que la via quedi tallada. Que plogui no és suficient.';
+    N('<strong>Compte:</strong> si l\'avís de Protecció Civil exceptua els serveis essencials, l\'ICO pot dir que no s\'aplica al personal sanitari. Llegeix-ne el text.','w');
+    N('Guarda una captura de l\'avís o del tall de la via. L\'ICO et pot demanar teletreball si la teva feina ho permet.');
+    r.req='Comunico que el dia ___ no puc accedir al centre de treball per ___ (avís de Protecció Civil / tall de la via), d\'acord amb l\'art. 37.3.g de l\'Estatut dels Treballadors. Adjunto l\'avís.';
+    break}
+  case 'morir':{
+    show([]);
+    if(!RDL){r.big='Sense permís propi';r.src='Si el RDL 42/2026 decau, aquest permís desapareix. Pots fer servir assumptes propis o força major.';break}
+    r.rows=[['Estatut dels Treballadors','1 dia, el de la prestació de l\'ajuda per morir, si la persona t\'ha designat per acompanyar-la','37.3.i (RDL 42/2026)']];
+    r.win=0; r.big='<b>1 dia</b>'; r.src='No depèn del parentiu: depèn que la persona t\'hagi designat.';
+    N('El dol posterior, si era familiar, és un permís diferent.');
+    r.req='Sol·licito el permís d\'1 dia per acompanyar ___ en la prestació de l\'ajuda per morir el dia ___ (art. 37.3.i de l\'Estatut dels Treballadors).';
+    break}
+  }
+
+  const T=(t,m)=>`Tipus <b>${t}</b> › Motiu <b>${m}</b>`;
+  const NOP='<b>El portal no té cap motiu per a aquest permís.</b> Pregunta a Persones (persones@iconcologia.net) com s\'ha de tramitar i guarda la resposta per escrit.';
+  const pp=$('par').value;
+  const PORTAL={
+    dol:T('31-PERMÍS PER FAMILIAR','309-MORT FAMILIAR FINS 2n GRAU'),
+    hosp:T('31-PERMÍS PER FAMILIAR','330-HOSPITALITZACIÓ O INT. QUIR. FINS FAM. 2n G.')+'. Si és malaltia greu o accident sense ingrés: <b>307-MALALTIA GREU O ACCIDENT FAMILIAR FINS 2n GRAU</b>.',
+    urg:'<b>No hi ha cap motiu per a urgències.</b> El més proper és 31-PERMÍS PER FAMILIAR › 330-HOSPITALITZACIÓ…; explica a les observacions que és una estada a urgències de més de 24 h.',
+    acomp:T('31-PERMÍS PER FAMILIAR','303-PERMÍS ACOMPANYAMENT VISITA MED. FAM. 1r GRAU')+', o <b>302-PERMÍS ACOMP. EXPL. I PROVES DIAG. FAM. 1r GRAU</b> per a proves. Per acompanyar un fill menor de 18 anys no hi ha motiu propi.',
+    visita:NOP,
+    cas:pp==='parella'?NOP:T('31-PERMÍS PER FAMILIAR',$('fora').checked?'343-MATRIMONI FAM.FINS 2n GRAU FORA CATALUNYA':'342-MATRIMONI FAM.FINS 2n GRAU DINS CATALUNYA'),
+    trasllat:T('30-PERMÍS PERSONAL',(+$('km').value||0)>25?'313-CANVI DOMICILI més de 25 Km.':'312-CANVI DOMICILI menys de 25 Km.'),
+    exam:T('32-PERMÍS FORMACIÓ','304-EXAMEN'),
+    naix:'<b>No es demana com a permís al portal:</b> és una suspensió del contracte que paga la Seguretat Social. Per als exàmens prenatals sí: 31-PERMÍS PER FAMILIAR › <b>340-EXAMEN PRENATAL I TECNIQUES PREPARACIÓ AL PART</b>.',
+    lact:'<b>No va pel menú de permisos:</b> es demana amb l\'imprès «Sol·licitud de reducció de jornada i/o permís parental».',
+    fm:NOP, clima:NOP, morir:NOP
+  };
+  const pt=PORTAL[cur]||NOP;
+  $('portal').innerHTML=pt; $('portal').classList.toggle('miss',pt.startsWith('<b>'));
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('big').innerHTML=r.big; $('src').textContent=r.src;
+  $('cmp').style.display=r.rows.length?'':'none';
+  $('cmp').tBodies[0].innerHTML=r.rows.map((x,i)=>`<tr class="${i===r.win?'win':''}"><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join('');
+  $('notes').innerHTML=r.notes.map(n=>`<p class="note ${n.c}">${n.t}</p>`).join('');
+  $('req').textContent=r.req||'No hi ha cap permís per sol·licitar en aquest cas.';
+  $('copy').style.display=r.req?'':'none'; $('copied').textContent='';
+}
+const pick=s=>{cur=s;for(const x of $('chips').children)x.setAttribute('aria-pressed',x.dataset.s===s)};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.s);calc()});
+$('f').addEventListener('input',calc);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('req').textContent);$('copied').textContent='Copiat.'}catch(e){$('copied').textContent='No s\'ha pogut copiar: selecciona el text.'}});
+calc();
+}
+</script>
+</body>
+</html>
